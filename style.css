@@ -1,0 +1,76 @@
+:root {
+    --neon-green: #00ffcc;
+    --neon-pink: #ff0055;
+    --dark-bg: #0a0a0b;
+}
+
+body {
+    margin: 0;
+    background: var(--dark-bg);
+    color: white;
+    font-family: 'Press Start 2P', cursive;
+    overflow-x: hidden;
+}
+
+#ui-layer {
+    position: fixed;
+    top: 0; width: 100%;
+    display: flex; justify-content: space-around;
+    padding: 20px; background: rgba(0,0,0,0.8);
+    border-bottom: 2px solid var(--neon-green);
+    z-index: 100;
+}
+
+.stat-box { width: 40%; font-size: 10px; }
+
+.bar-container {
+    width: 100%; height: 10px; background: #222; margin-top: 5px; border: 1px solid #444;
+}
+
+.bar { width: 100%; height: 100%; background: var(--neon-green); transition: 0.3s; }
+.bar.red { background: var(--neon-pink); width: 20%; }
+
+#game-world {
+    margin-top: 150px;
+    padding: 50px;
+    display: flex; flex-direction: column; gap: 100px;
+}
+
+.street { border-left: 4px solid #333; padding-left: 20px; }
+
+.building-row { display: flex; gap: 15px; margin-top: 20px; flex-wrap: wrap; }
+
+.building {
+    width: 120px; height: 160px;
+    background: #1a1a1a; border: 2px solid #333;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; cursor: pointer; position: relative;
+    font-size: 8px; transition: 0.3s;
+}
+
+.building.shop { border-color: var(--neon-green); box-shadow: 0 0 10px rgba(0,255,204,0.3); }
+.building.shop::after { content: "TIENDA"; color: var(--neon-green); }
+
+.building.cuartelillo { 
+    background: #333; border-color: #666; filter: grayscale(1); 
+}
+.building.cuartelillo::after { content: "CUARTELILLO"; color: #999; }
+
+#boss-container {
+    position: fixed; bottom: -20px; right: 20px;
+    z-index: 200; transition: 0.5s;
+}
+
+#boss-container.hidden { transform: translateY(100%); }
+
+.boss-sprite { font-size: 100px; }
+.speech-bubble {
+    background: white; color: black; padding: 10px;
+    border-radius: 10px; margin-bottom: 10px; font-size: 8px;
+}
+
+#event-toast {
+    position: fixed; top: 120px; left: 50%; transform: translateX(-50%);
+    background: var(--neon-pink); padding: 10px; z-index: 150;
+    display: none;
+}
